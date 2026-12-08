@@ -209,6 +209,11 @@ export const COPY = {
     title: 'Free spins, first.',
     subtitle: 'One email a week: the slot bonuses worth claiming, and the ones whose rules killed them.',
     placeholder: 'Email for weekly spin picks',
+    // The field's ACCESSIBLE NAME, separate from the placeholder above. A
+    // placeholder is NOT a label: it disappears on the first keystroke, so
+    // this is the only name the field has once somebody starts typing — and
+    // it should name the field, not do the selling the placeholder does.
+    emailLabel: 'Email address',
     button: 'Subscribe',
     // The teal band above the footer — this site's only capture point, so its
     // heading is a real <h2> rather than the form's own label.

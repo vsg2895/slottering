@@ -142,7 +142,7 @@ export default function NewsletterForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={COPY.newsletter.placeholder}
-            aria-label={COPY.newsletter.placeholder}
+            aria-label={COPY.newsletter.emailLabel}
             autoComplete="email"
             // WHITE, not the cream page ground: this field sits on the teal
             // subscribe band, where cream would read as a second, muddier
