@@ -31,8 +31,19 @@ export default function CategoryNav({
       <ul className="no-scrollbar flex gap-0 overflow-x-auto rounded-[14px] border-[2.5px] border-line bg-paper p-[5px] shadow-[4px_4px_0_var(--color-ink)]" role="list">
         {categories.map((c) => {
           const active = c.slug === selected
+          /*
+           * EQUAL TABS: `flex-1` carries a ZERO basis, so every tab is sized by
+           * the row rather than by its own label — one set of filters instead of
+           * a row of differently sized buttons. `basis-auto` (the previous rule)
+           * put each tab's own content back as its starting width, which is what
+           * made them unequal.
+           *
+           * `whitespace-nowrap` on the tab keeps the floor at the longest label,
+           * so a row too wide for the page scrolls in its track rather than
+           * squashing a label out of its own tab.
+           */
           return (
-            <li key={c.id} className="flex-1 basis-auto">
+            <li key={c.id} className="flex-1">
               <Link
                 href={`/categories/${c.slug}`}
                 aria-current={active ? 'page' : undefined}
