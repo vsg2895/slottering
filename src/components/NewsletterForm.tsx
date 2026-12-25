@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { collectDeviceReport } from '@/lib/deviceReport'
 import { COPY } from '@/constants/copy'
-import CountrySelect from '@/components/CountrySelect'
+import CountrySelect, { PICKER_PAD } from '@/components/CountrySelect'
 import { useSiteCopy } from '@/components/SiteCopy'
 import { useToast } from '@/components/ToastProvider'
 import { isValidEmail } from '@/lib/email'
@@ -153,30 +153,33 @@ export default function NewsletterForm({
               min-height is a floor on either axis, so it survives the switch —
               and it also absorbs the 16px font this site forces on form fields
               below 1024px to stop iOS zooming the page on focus. */}
-          {/* The country picker: optional, preselected from the visitor's own
-              address, and sitting before the field so it can be ignored without
-              being in the way of the one thing the form needs. It inherits this
-              form's own text colour rather than carrying one of its own. */}
-          <CountrySelect value={country} onChange={setCountry} className="w-full sm:w-[4.75rem]" />
 
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
-            aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
-            autoComplete="email"
-            // WHITE, not the cream page ground: this field sits on the teal
-            // subscribe band, where cream would read as a second, muddier
-            // colour beside the white button edge. The 2.5px ink border is
-            // the site's own, so the field matches every other box on it.
-            //
-            // 48px in BOTH modes. `compact` here means "no intro", not "small":
-            // the sibling sites shrink it to 42px for a header pill this
-            // design does not have, and 42px is under the 44px tap target.
-            className={`min-h-12 w-full min-w-0 flex-1 rounded-xl border-[2.5px] border-line bg-white px-4 text-[15px] text-ink placeholder:text-muted focus:border-brand-dark focus:outline-none`}
-          />
+          {/* The country picker sits INSIDE this field, so the field
+              keeps its own border and the picker is not a stray control
+              floating beside it. The wrapper mirrors the width the field
+              carries, so the row lays out exactly as it did. */}
+          <span className="relative flex items-center w-full">
+            <CountrySelect value={country} onChange={setCountry} />
+            <input
+                        type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
+              aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
+              autoComplete="email"
+              // WHITE, not the cream page ground: this field sits on the teal
+              // subscribe band, where cream would read as a second, muddier
+              // colour beside the white button edge. The 2.5px ink border is
+              // the site's own, so the field matches every other box on it.
+              //
+              // 48px in BOTH modes. `compact` here means "no intro", not "small":
+              // the sibling sites shrink it to 42px for a header pill this
+              // design does not have, and 42px is under the 44px tap target.
+              className={`min-h-12 w-full min-w-0 flex-1 rounded-xl border-[2.5px] border-line bg-white px-4 text-[15px] text-ink placeholder:text-muted focus:border-brand-dark focus:outline-none`}
+              style={{ paddingLeft: PICKER_PAD }}
+            />
+          </span>
           <button
             type="submit"
             disabled={loading}
