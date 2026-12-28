@@ -50,8 +50,8 @@ export default function BonusGroups({ sections }: { sections: BonusSection[] }) 
               {/* The count on the pink pill the hero's top three give a
                   rating. aria-hidden because the sr-only line beside it
                   already says what the number means. */}
-              <span aria-hidden className="shrink-0 rounded-full border-2 border-line bg-gold px-2.5 py-0.5 text-[15px] text-ink">{section.offers_count}</span>
-              <span className="sr-only"> — {section.offers_count} offers</span>
+              <span aria-hidden className="shrink-0 rounded-full border-2 border-line bg-gold px-2.5 py-0.5 text-[15px] text-ink">{section.offers.length} of {section.offers_count}</span>
+              <span className="sr-only"> — showing {section.offers.length} of {section.offers_count} offers</span>
             </h3>
             <Link
               href={`/bonuses/${section.slug}`}
